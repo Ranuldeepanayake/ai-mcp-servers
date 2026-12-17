@@ -56,6 +56,8 @@
 - Ran `docker compose -f .\compose.yaml up -d --build` successfully; the container is healthy and publishes port 8000.
 - Live Compose startup logs confirmed boto3 resolved credentials from `~/.aws/credentials` and a region was configured.
 - Live MCP call to `list_s3_buckets` returned 2 buckets, and `list_s3_objects` returned up to 10 objects for each bucket with continuation tokens.
+- Live paginated MCP scan of `s3-app-frqsxgmb1j` returned 108,208 objects across 109 pages, totaling 115,739,640 bytes. 108,207 keys use the `logs/bucket-logs ` prefix; the remaining object uses a different key pattern. The newest observed `LastModified` was `2026-11-17T09:50:47+05:30` for `logs/bucket-logs 2026-11-17-04-20-46-1F592643B00BCA28`.
+- S3 object listings expose `LastModified`, not an immutable original-creation timestamp; the newest `LastModified` is therefore the available approximation for the latest object activity.
 
 ## Assumptions and risks
 
